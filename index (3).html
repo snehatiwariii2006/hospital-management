@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hospital Management System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#f2f7f6;--ink:#10262b;--mut:#5a7076;--card:#fff;--line:#d5e2e0;--acc:#0f6b6b;--accT:#fff;--head:#0b3a3f;--ok:#1d6b2f;--okbg:#dff3e3;--bad:#b3261e;--badbg:#fbe0e0;--soft:#e6f1ef;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a1c;--ink:#e3eeed;--mut:#8fa8aa;--card:#142427;--line:#26393c;--acc:#3fb6b0;--accT:#06201f;--head:#071d20;--ok:#8fd9a0;--okbg:#17321f;--bad:#ff9d94;--badbg:#3a1a18;--soft:#1b3033}}
+:root[data-theme="dark"]{--bg:#0d1a1c;--ink:#e3eeed;--mut:#8fa8aa;--card:#142427;--line:#26393c;--acc:#3fb6b0;--accT:#06201f;--head:#071d20;--ok:#8fd9a0;--okbg:#17321f;--bad:#ff9d94;--badbg:#3a1a18;--soft:#1b3033}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--head)}
+h1,h2,h3{margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--head);color:#fff;display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px 20px}
+header.top b{font-weight:800;letter-spacing:.2px;margin-right:auto}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:#cfe3e1;text-decoration:none;padding:6px 11px;border-radius:7px;font-weight:500}
+nav a.on{background:#ffffff1f;color:#fff}
+.who{font-size:13px;color:#cfe3e1}
+.who button{margin-left:8px}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:32px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{color:var(--mut);font-size:13px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.f2{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+button{background:var(--acc);color:var(--accT);border:0;padding:9px 18px;border-radius:8px;font-weight:700;cursor:pointer}
+button.s{padding:4px 10px;font-size:12px;margin-right:4px}
+button.g{background:transparent;color:inherit;border:1px solid #ffffff55}
+button.r{background:var(--bad);color:var(--accT)}
+.go{margin-top:16px}
+.msg{padding:9px 12px;border-radius:8px;margin:10px 0;font-weight:500}
+.ok{background:var(--okbg);color:var(--ok)}.err{background:var(--badbg);color:var(--bad)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--soft);font-size:12px;font-weight:700}
+.pill{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--soft)}
+.pill.Paid,.pill.Completed{background:var(--okbg);color:var(--ok)}.pill.Unpaid,.pill.Cancelled{background:var(--badbg);color:var(--bad)}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--acc)}
+h2{font-size:20px;margin-bottom:6px}h3{font-size:15px;margin-bottom:8px}
+.sub{color:var(--mut);margin:0 0 8px}
+.hero{display:grid;gap:40px;grid-template-columns:1.2fr 1fr;align-items:center;min-height:calc(100vh - 80px)}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;letter-spacing:-1.2px}
+.hero p{max-width:46ch;color:var(--mut)}
+.hero ul{padding:0;list-style:none;margin:18px 0;display:grid;gap:6px;max-width:46ch}
+.hero li{padding-left:18px;position:relative}.hero li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--acc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips button{background:var(--soft);color:var(--ink);border:1px solid var(--line);font-weight:500;padding:5px 11px;font-size:13px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:420px;width:92%}
+dialog::backdrop{background:#0008}
+.bill td{border:0;padding:5px 0}.bill tr.t td{border-top:1px solid var(--line);font-weight:800}
+@media (max-width:760px){.hero{grid-template-columns:1fr;min-height:0;gap:24px}header.top{padding:10px 12px}}
+@media print{body>*:not(dialog){display:none!important}dialog button{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dlg"></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.toISOString().slice(0,10);
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const rs=n=>'Rs. '+Number(n).toLocaleString('en-IN');
+let DB,user=null,flash=null;
+
+function seed(){
+  const P=[['Riya Sharma',28,'Female','B+','9876543210','Sector 62, Noida'],['Amit Kumar',45,'Male','O+','9811122233','Indirapuram, Ghaziabad'],['Neha Singh',34,'Female','A+','9899988877','Vaishali, Ghaziabad'],['Rahul Verma',52,'Male','AB+','9810011223','Sector 15, Noida'],['Sana Khan',23,'Female','O-','9873344556','Raj Nagar, Ghaziabad'],['Mohit Gupta',61,'Male','B-','9711223344','Sector 18, Noida']];
+  return {
+    users:[{u:'admin',role:'admin'},{u:'doctor1',role:'doctor'},{u:'reception1',role:'reception'}],
+    depts:['Cardiology','General Medicine','Orthopedics','Pediatrics'],
+    doctors:[{id:1,name:'Dr. Sharma',spec:'Cardiologist',dept:'Cardiology',fee:800},{id:2,name:'Dr. Verma',spec:'Physician',dept:'General Medicine',fee:500},{id:3,name:'Dr. Gupta',spec:'Orthopedic Surgeon',dept:'Orthopedics',fee:700},{id:4,name:'Dr. Singh',spec:'Pediatrician',dept:'Pediatrics',fee:600}],
+    patients:P.map((p,i)=>({id:i+1,name:p[0],age:p[1],gender:p[2],blood:p[3],phone:p[4],address:p[5],reg:day(-30+i*4)})),
+    apps:[{id:1,pid:1,did:1,date:day(0),time:'10:30',status:'Booked'},{id:2,pid:2,did:2,date:day(0),time:'11:00',status:'Booked'},{id:3,pid:3,did:4,date:day(1),time:'09:30',status:'Booked'},{id:4,pid:4,did:3,date:day(-2),time:'12:00',status:'Completed'}],
+    recs:[{id:1,pid:4,did:3,diag:'Knee ligament strain',rx:'Rest, Tab. Aceclofenac 100 mg twice daily, physiotherapy',date:day(-2)},{id:2,pid:2,did:2,diag:'Seasonal fever',rx:'Tab. Paracetamol 500 mg, fluids',date:day(-9)}],
+    wards:[{id:1,name:'General Ward A',type:'General',beds:20,rate:1000},{id:2,name:'Private Room Block',type:'Private',beds:8,rate:3500},{id:3,name:'ICU',type:'ICU',beds:6,rate:8000}],
+    adms:[{id:1,pid:6,wid:1,from:day(-3),to:null},{id:2,pid:4,wid:2,from:day(-1),to:null}],
+    bills:[{id:1,pid:2,did:2,cons:500,med:420,test:900,room:0,total:1820,status:'Paid',date:day(-9)},{id:2,pid:4,did:3,cons:700,med:1100,test:2500,room:0,total:4300,status:'Unpaid',date:day(-2)}]};
+}
+function load(){try{DB=JSON.parse(localStorage.getItem('hms-demo-1'))}catch(e){DB=null}if(!DB)DB=seed()}
+function save(){try{localStorage.setItem('hms-demo-1',JSON.stringify(DB))}catch(e){}}
+const nid=t=>DB[t].reduce((m,x)=>Math.max(m,x.id),0)+1;
+const pat=id=>DB.patients.find(p=>p.id==id),doc=id=>DB.doctors.find(d=>d.id==id),ward=id=>DB.wards.find(w=>w.id==id);
+const used=w=>DB.adms.filter(a=>a.wid==w&&!a.to).length;
+const ret=(m,t='ok')=>{flash={m,t}};
+const note=()=>{const f=flash;flash=null;return f?`<div class="msg ${f.t}" role="status">${esc(f.m)}</div>`:''};
+const can=(...r)=>user&&r.includes(user.role);
+const opt=(arr,v,l)=>arr.map(x=>`<option value="${esc(v(x))}">${esc(l(x))}</option>`).join('');
+const table=(h,rows)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan="${h.length}" style="color:var(--mut)">Nothing here yet.</td></tr>`}</table></div>`;
+
+const NAV=[['dashboard','Home'],['patients','Patients'],['doctors','Doctors'],['appointments','Appointments'],['records','Records'],['wards','Wards','!doctor'],['billing','Billing','!doctor']];
+
+const V={
+dashboard(){
+  const un=DB.bills.filter(b=>b.status=='Unpaid').length,rev=DB.bills.filter(b=>b.status=='Paid').reduce((s,b)=>s+b.total,0);
+  const st=[[DB.patients.length,'Patients'],[DB.doctors.length,'Doctors'],[DB.apps.filter(a=>a.date==day(0)&&a.status=='Booked').length,'Appointments today'],[DB.adms.filter(a=>!a.to).length,'Admitted now'],[un,'Unpaid bills'],[rs(rev),'Revenue collected']];
+  const td=DB.apps.filter(a=>a.date==day(0)).sort((a,b)=>a.time<b.time?-1:1);
+  return `<h2>Welcome, ${esc(user.u)}</h2><p class="sub">Signed in as ${esc(user.role)}. Figures update as you work.</p>
+  <div class="grid">${st.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${s[1]}</span></div>`).join('')}</div>
+  <div class="f2"><div class="card"><h3>Today’s appointments</h3>${table(['Time','Patient','Doctor','Status'],td.map(a=>`<tr><td>${a.time}</td><td>${esc(pat(a.pid).name)}</td><td>${esc(doc(a.did).name)}</td><td><span class="pill ${a.status}">${a.status}</span></td></tr>`))}</div>
+  <div class="card"><h3>Ward occupancy</h3>${DB.wards.map(w=>`<div>${esc(w.name)} <span class="sub">${used(w.id)} of ${w.beds} beds</span><div class="bar"><i style="width:${used(w.id)/w.beds*100}%"></i></div></div>`).join('')}</div></div>`},
+patients(q=''){
+  const k=(window.PQ||'').toLowerCase(),L=DB.patients.filter(p=>!k||p.name.toLowerCase().includes(k)||p.phone.includes(k)||String(p.id)==k).sort((a,b)=>b.id-a.id);
+  return `<div class="card"><h2>Patient registration</h2>${note()}${can('admin','reception')?`<form data-f="patient"><div class="f2">
+   <div><label>Full name</label><input name="name"></div><div><label>Age</label><input name="age" type="number"></div>
+   <div><label>Gender</label><select name="gender"><option>Female</option><option>Male</option><option>Other</option></select></div>
+   <div><label>Blood group</label><select name="blood">${['A+','A-','B+','B-','O+','O-','AB+','AB-'].map(x=>`<option>${x}</option>`).join('')}</select></div>
+   <div><label>Phone</label><input name="phone" maxlength="10" inputmode="numeric"></div><div><label>Address</label><input name="address"></div></div>
+   <button class="go">Register patient</button></form>`:'<p class="sub">Doctors can view patients but not register them.</p>'}</div>
+  <div class="card"><label style="margin-top:0">Search by name, phone or ID</label><input data-q value="${esc(window.PQ||'')}" placeholder="Start typing…">
+  ${table(['ID','Name','Age','Gender','Blood','Phone','Registered',can('admin')?'':null].filter(x=>x!==null),L.map(p=>`<tr><td>${p.id}</td><td>${esc(p.name)}</td><td>${p.age}</td><td>${p.gender}</td><td>${p.blood}</td><td>${p.phone}</td><td>${p.reg}</td>${can('admin')?`<td><button class="s r" data-a="delp" data-id="${p.id}">Delete</button></td>`:''}</tr>`))}</div>`},
+doctors(){
+  return `<div class="card"><h2>Doctors</h2>${note()}${can('admin')?`<form data-f="doctor"><div class="f2"><div><label>Name</label><input name="name"></div><div><label>Specialization</label><input name="spec"></div>
+   <div><label>Department</label><select name="dept">${opt(DB.depts,x=>x,x=>x)}</select></div><div><label>Consultation fee (Rs.)</label><input name="fee" type="number" value="500"></div></div><button class="go">Add doctor</button></form>`:''}
+  ${table(['ID','Name','Specialization','Department','Fee'],DB.doctors.map(d=>`<tr><td>${d.id}</td><td>${esc(d.name)}</td><td>${esc(d.spec)}</td><td>${esc(d.dept)}</td><td>${rs(d.fee)}</td></tr>`))}</div>`},
+appointments(){
+  const L=[...DB.apps].sort((a,b)=>(b.date+b.time)<(a.date+a.time)?-1:1);
+  return `<div class="card"><h2>Book appointment</h2>${note()}${can('admin','reception')?`<form data-f="app"><div class="f2">
+   <div><label>Patient</label><select name="pid">${opt(DB.patients,p=>p.id,p=>p.id+' · '+p.name)}</select></div>
+   <div><label>Doctor</label><select name="did">${opt(DB.doctors,d=>d.id,d=>d.name+' ('+d.spec+')')}</select></div>
+   <div><label>Date</label><input name="date" type="date" value="${day(1)}"></div><div><label>Time</label><input name="time" type="time" value="10:00"></div></div>
+   <button class="go">Book appointment</button></form>`:''}</div>
+  <div class="card">${table(['ID','Patient','Doctor','Date','Time','Status','Action'],L.map(a=>`<tr><td>${a.id}</td><td>${esc(pat(a.pid).name)}</td><td>${esc(doc(a.did).name)}</td><td>${a.date}</td><td>${a.time}</td><td><span class="pill ${a.status}">${a.status}</span></td><td>${a.status=='Booked'?`<button class="s" data-a="done" data-id="${a.id}">Done</button><button class="s r" data-a="cancel" data-id="${a.id}">Cancel</button>`:''}</td></tr>`))}</div>`},
+records(){
+  const k=window.RQ||'';const L=DB.recs.filter(r=>!k||r.pid==k).sort((a,b)=>b.id-a.id);
+  return `<div class="card"><h2>Medical records</h2>${note()}${can('admin','doctor')?`<form data-f="rec"><div class="f2">
+   <div><label>Patient</label><select name="pid">${opt(DB.patients,p=>p.id,p=>p.id+' · '+p.name)}</select></div><div><label>Doctor</label><select name="did">${opt(DB.doctors,d=>d.id,d=>d.name)}</select></div>
+   <div><label>Diagnosis</label><input name="diag"></div><div><label>Prescription</label><input name="rx"></div></div><button class="go">Save record</button></form>`:'<p class="sub">Receptionists can read records but not write them.</p>'}</div>
+  <div class="card"><label style="margin-top:0">Show history of</label><select data-r><option value="">All patients</option>${DB.patients.map(p=>`<option value="${p.id}" ${k==p.id?'selected':''}>${p.id} · ${esc(p.name)}</option>`).join('')}</select>
+  ${table(['ID','Patient','Doctor','Diagnosis','Prescription','Date'],L.map(r=>`<tr><td>${r.id}</td><td>${esc(pat(r.pid).name)}</td><td>${esc(doc(r.did).name)}</td><td>${esc(r.diag)}</td><td style="white-space:normal;min-width:200px">${esc(r.rx)}</td><td>${r.date}</td></tr>`))}</div>`},
+wards(){
+  const act=DB.adms.filter(a=>!a.to);
+  return `<div class="card"><h2>Ward admission</h2>${note()}<form data-f="adm"><div class="f2">
+   <div><label>Patient</label><select name="pid">${opt(DB.patients,p=>p.id,p=>p.id+' · '+p.name)}</select></div>
+   <div><label>Ward</label><select name="wid">${opt(DB.wards,w=>w.id,w=>w.name+' — '+(w.beds-used(w.id))+' beds free')}</select></div></div><button class="go">Admit patient</button></form>
+   ${table(['Ward','Type','Beds','Free','Charge / day'],DB.wards.map(w=>`<tr><td>${esc(w.name)}</td><td>${w.type}</td><td>${w.beds}</td><td>${w.beds-used(w.id)}</td><td>${rs(w.rate)}</td></tr>`))}</div>
+  <div class="card"><h3>Currently admitted</h3>${table(['Adm','Patient','Ward','Since','Room charge so far','Action'],act.map(a=>{const n=Math.round((new Date(day(0))-new Date(a.from))/864e5)+1;return `<tr><td>${a.id}</td><td>${esc(pat(a.pid).name)}</td><td>${esc(ward(a.wid).name)}</td><td>${a.from}</td><td>${rs(n*ward(a.wid).rate)}</td><td><button class="s" data-a="dis" data-id="${a.id}">Discharge</button></td></tr>`}))}</div>`},
+billing(){
+  const L=[...DB.bills].sort((a,b)=>b.id-a.id);
+  return `<div class="card"><h2>Generate bill</h2>${note()}<form data-f="bill"><div class="f2">
+   <div><label>Patient</label><select name="pid">${opt(DB.patients,p=>p.id,p=>p.id+' · '+p.name)}</select></div><div><label>Doctor</label><select name="did">${opt(DB.doctors,d=>d.id,d=>d.name)}</select></div>
+   <div><label>Consultation (Rs.)</label><input name="cons" type="number" value="0"></div><div><label>Medicine (Rs.)</label><input name="med" type="number" value="0"></div>
+   <div><label>Test (Rs.)</label><input name="test" type="number" value="0"></div><div><label>Room / ward (Rs.)</label><input name="room" type="number" value="0"></div>
+   <div><label>Payment status</label><select name="status"><option>Paid</option><option>Unpaid</option></select></div></div><button class="go">Generate bill</button></form></div>
+  <div class="card">${table(['Bill','Patient','Total','Status','Date','Action'],L.map(b=>`<tr><td>${b.id}</td><td>${esc(pat(b.pid).name)}</td><td>${rs(b.total)}</td><td><span class="pill ${b.status}">${b.status}</span></td><td>${b.date}</td><td><button class="s" data-a="print" data-id="${b.id}">Print</button>${b.status=='Unpaid'?`<button class="s" data-a="pay" data-id="${b.id}">Mark paid</button>`:''}</td></tr>`))}</div>`}
+};
+
+const F={
+patient(f){const n=f.name.trim(),a=+f.age,p=f.phone.trim();
+  if(!n||!p)return ret('Name and phone are required.','err');
+  if(!(a>0&&a<=120))return ret('Please enter a valid age.','err');
+  if(!/^[0-9]{10}$/.test(p))return ret('Phone number must have 10 digits.','err');
+  if(DB.patients.some(x=>x.name==n&&x.phone==p))return ret('This patient is already registered.','err');
+  const id=nid('patients');DB.patients.push({id,name:n,age:a,gender:f.gender,blood:f.blood,phone:p,address:f.address.trim(),reg:day(0)});ret('Patient registered. Patient ID: '+id)},
+doctor(f){const fee=+f.fee;if(!f.name.trim()||!f.spec.trim()||!(fee>0))return ret('Name, specialization and a valid fee are required.','err');
+  const id=nid('doctors');DB.doctors.push({id,name:f.name.trim(),spec:f.spec.trim(),dept:f.dept,fee});ret('Doctor added. Doctor ID: '+id)},
+app(f){if(!f.date||!f.time)return ret('All fields are required.','err');
+  if(f.date<day(0))return ret('Appointment date cannot be in the past.','err');
+  if(DB.apps.some(a=>a.did==f.did&&a.date==f.date&&a.time==f.time&&a.status!='Cancelled'))return ret('Doctor is not available at this time.','err');
+  const id=nid('apps');DB.apps.push({id,pid:+f.pid,did:+f.did,date:f.date,time:f.time,status:'Booked'});ret('Appointment booked. Appointment ID: '+id)},
+rec(f){if(!f.diag.trim())return ret('Patient and diagnosis are required.','err');
+  const id=nid('recs');DB.recs.push({id,pid:+f.pid,did:+f.did,diag:f.diag.trim(),rx:f.rx.trim(),date:day(0)});ret('Medical record saved. Record ID: '+id)},
+adm(f){if(DB.adms.some(a=>a.pid==f.pid&&!a.to))return ret('Patient is already admitted.','err');
+  if(used(+f.wid)>=ward(+f.wid).beds)return ret('No free bed in the selected ward.','err');
+  const id=nid('adms');DB.adms.push({id,pid:+f.pid,wid:+f.wid,from:day(0),to:null});ret('Patient admitted. Admission ID: '+id)},
+bill(f){const c=+f.cons,m=+f.med,t=+f.test,r=+f.room,tot=c+m+t+r;
+  if(!(tot>0)||Math.min(c,m,t,r)<0)return ret('Enter valid amounts.','err');
+  const id=nid('bills');DB.bills.push({id,pid:+f.pid,did:+f.did,cons:c,med:m,test:t,room:r,total:tot,status:f.status,date:day(0)});ret('Bill generated. Bill ID: '+id+' · Total: '+rs(tot))}
+};
+const A={
+delp(id){const l=DB.apps.some(x=>x.pid==id)||DB.recs.some(x=>x.pid==id)||DB.adms.some(x=>x.pid==id)||DB.bills.some(x=>x.pid==id);
+  if(l)return ret('Cannot delete: patient has linked records.','err');if(confirm('Delete this patient?')){DB.patients=DB.patients.filter(p=>p.id!=id);ret('Patient deleted.')}},
+done(id){DB.apps.find(a=>a.id==id).status='Completed';ret('Appointment marked Completed.')},
+cancel(id){DB.apps.find(a=>a.id==id).status='Cancelled';ret('Appointment marked Cancelled.')},
+dis(id){DB.adms.find(a=>a.id==id).to=day(0);ret('Patient discharged.')},
+pay(id){DB.bills.find(b=>b.id==id).status='Paid';ret('Bill marked as Paid.')},
+print(id){const b=DB.bills.find(x=>x.id==id);$('#dlg').innerHTML=`<h2>Hospital bill #${b.id}</h2><p class="sub">${esc(pat(b.pid).name)} (ID ${b.pid}) · ${esc(doc(b.did).name)} · ${b.date}</p>
+  <table class="bill" style="min-width:0">${[['Consultation',b.cons],['Medicine',b.med],['Test',b.test],['Room / ward',b.room]].map(r=>`<tr><td>${r[0]}</td><td style="text-align:right">${rs(r[1])}</td></tr>`).join('')}<tr class="t"><td>Total</td><td style="text-align:right">${rs(b.total)}</td></tr></table>
+  <p>Payment status: <span class="pill ${b.status}">${b.status}</span></p><button onclick="try{window.print()}catch(e){}">Print</button> <button class="g" style="color:inherit;border-color:var(--line)" onclick="$('#dlg').close()">Close</button>`;$('#dlg').showModal();return 1}
+};
+
+function login(){return `<main><div class="hero"><div>
+  <h1>Hospital Management System</h1>
+  <p>A working demo of the BCA minor project: one place for patients, doctors, appointments, records, wards and bills, with a different view for each kind of staff member.</p>
+  <ul><li>Appointments can’t double-book a doctor</li><li>Wards stop admitting when the last bed is taken</li><li>Bills add themselves up and print cleanly</li><li>Doctors, receptionists and admins each see only their own tools</li></ul>
+  <p style="font-size:13px">Demo data lives in this browser only. Password for every account is <b>admin123</b>.</p></div>
+  <div class="card" style="margin:0"><h2>Staff login</h2><p class="sub">Pick a role below or type your own.</p>
+  <form data-f="login">${flash?note():''}<label>Username</label><input name="u" autocomplete="username" value="admin"><label>Password</label><input name="p" type="password" autocomplete="current-password" value="admin123">
+  <button class="go">Log in</button></form><div class="chips">${DB.users.map(u=>`<button type="button" data-fill="${u.u}">${u.u} · ${u.role}</button>`).join('')}</div></div></div></main>`}
+
+function render(){
+  const app=$('#app');
+  if(!user){app.innerHTML=login();return}
+  const r=(location.hash||'#dashboard').slice(1),ok=NAV.some(n=>n[0]==r&&!(n[2]=='!doctor'&&user.role=='doctor'));
+  const cur=ok?r:'dashboard';
+  app.innerHTML=`<header class="top"><b>Hospital Management System</b><nav>${NAV.filter(n=>!(n[2]=='!doctor'&&user.role=='doctor')).map(n=>`<a href="#${n[0]}" class="${n[0]==cur?'on':''}">${n[1]}</a>`).join('')}</nav>
+  <span class="who">${esc(user.u)} · ${user.role}<button class="s g" data-a="out">Log out</button></span></header><main>${V[cur]()}</main>`;
+}
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();
+  const d=Object.fromEntries(new FormData(f));
+  if(f.dataset.f=='login'){const u=DB.users.find(x=>x.u==d.u.trim());
+    if(!d.u.trim()||!d.p)ret('Username and password are required.','err');
+    else if(u&&d.p=='admin123'){user=u;try{sessionStorage.setItem('hms-user',u.u)}catch(_){}location.hash='#dashboard'}
+    else ret('Invalid username or password.','err');
+  }else{F[f.dataset.f](d);save()}
+  render();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'),c=e.target.closest('[data-fill]');
+  if(c){const f=c.closest('.card');f.querySelector('[name=u]').value=c.dataset.fill;f.querySelector('[name=p]').value='admin123';return}
+  if(!b)return;
+  if(b.dataset.a=='out'){user=null;try{sessionStorage.removeItem('hms-user')}catch(_){}location.hash='';render();return}
+  const skip=A[b.dataset.a](b.dataset.id);save();if(!skip)render();
+});
+document.addEventListener('input',e=>{
+  if(e.target.matches('[data-q]')){window.PQ=e.target.value;const p=e.target.selectionStart;render();const i=$('[data-q]');i.focus();i.setSelectionRange(p,p)}
+});
+document.addEventListener('change',e=>{if(e.target.matches('[data-r]')){window.RQ=e.target.value;render()}});
+window.addEventListener('hashchange',render);
+load();
+try{const s=sessionStorage.getItem('hms-user');if(s)user=DB.users.find(u=>u.u==s)||null}catch(_){}
+render();
+</script>
+</body>
+</html>
